@@ -3,6 +3,7 @@ import { animate, AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
+import { trim } from "@/lib/base";
 import type { NavSection } from "@/lib/catalog";
 import { cart, useCart, useNotice } from "@/lib/cart";
 import { fa } from "@/lib/format";
@@ -16,7 +17,7 @@ const CLOSE_AFTER = 750;
 const EASE = [0.22, 0.8, 0.2, 1] as const;
 
 export function Header({ nav }: { nav: NavSection[] }) {
-  const path = usePathname();
+  const path = trim(usePathname());
   const [menu, setMenu] = useState<string | null>(null);
   const [sheet, setSheet] = useState<"search" | "menu" | null>(null);
   const origin = useRef(0);

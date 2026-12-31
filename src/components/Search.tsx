@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { NavSection, SlimProduct } from "@/lib/catalog";
+import { BASE } from "@/lib/base";
 import { fa, normalize, toman } from "@/lib/format";
 import { Photo } from "./Photo";
 import { Sheet } from "./Sheet";
@@ -10,7 +11,7 @@ import { Word } from "./Word";
 type Entry = { p: SlimProduct; name: string; all: string };
 let cache: Promise<Entry[]> | null = null;
 export const loadCatalog = () =>
-  (cache ??= fetch("/catalog.json")
+  (cache ??= fetch(`${BASE}/catalog.json`)
     .then((r) => {
       if (!r.ok) throw new Error(String(r.status));
       return r.json();

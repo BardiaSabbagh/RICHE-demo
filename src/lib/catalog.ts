@@ -1,5 +1,6 @@
 import images from "@/data/images.json";
 import { FOCUS } from "@/data/focus";
+import { BASE } from "@/lib/base";
 import { CATEGORIES, type CategoryRaw, type Row } from "@/data/products";
 
 export type PhotoData = {
@@ -41,7 +42,7 @@ const IMG = images as unknown as Record<string, { r: number; w: number[]; c: str
 export function photo(id: string): PhotoData {
   const m = IMG[id];
   if (!m) throw new Error(`No photo for product "${id}". Run photo-sources/tools/prepare.py`);
-  return { src: `/img/${id}`, w: m.w, r: m.r, c: m.c, focus: FOCUS[id] ?? [50, m.r > 1 ? 30 : 40] };
+  return { src: `${BASE}/img/${id}`, w: m.w, r: m.r, c: m.c, focus: FOCUS[id] ?? [50, m.r > 1 ? 30 : 40] };
 }
 
 const build = (c: CategoryRaw): Category => {

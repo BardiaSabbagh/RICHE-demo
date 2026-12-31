@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { BASE, trim } from "@/lib/base";
 import { scroller } from "./SmoothScroll";
 import { Word } from "./Word";
 
@@ -25,7 +26,7 @@ export function Remember({ path }: { path: string }) {
     const save = () => {
       t ??= setTimeout(() => {
         t = undefined;
-        if (location.pathname === path) sessionStorage.setItem(yKey(path), String(Math.round(scrollY)));
+        if (trim(location.pathname) === BASE + path) sessionStorage.setItem(yKey(path), String(Math.round(scrollY)));
       }, 200);
     };
     addEventListener("scroll", save, { passive: true });
